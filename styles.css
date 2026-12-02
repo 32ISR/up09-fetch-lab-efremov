@@ -76,6 +76,10 @@ body {
     font-weight: 700;
 }
 
+.card__date {
+    font-weight: 600;
+}
+
 .badge {
     font-size: 12px;
     padding: 4px 10px;
