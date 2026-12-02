@@ -7,18 +7,32 @@ const statusEl = document.querySelector("#status")
 const cardEl = document.querySelector("#cards")
 
 function createCard(item){
+
+    const {Title, Genre, Description, releaseDate, rating, inDevelopment, Poster,} = item
+
+    const imageUrl = Poster
+        ? `${BASE_URL}${Poster.url}`
+        : 'https://strapi.kitek-pg.ru/300x200?text=No+image'
+
+    const formDate = releaseDate
+        ? new Date(releaseDate).toLocaleDateString('ru-RU')
+        : 'Дата не указана'
+
     return `<article class="card">
                     <img
                         class="card__image"
-                        src="${BASE_URL}${item.Poster} alt="${item.title}""
-                        alt="Название" />
+                        src="${imageUrl}"alt="${Title}"
+                         />
                     <div class="card__body">
-                        <h2 class="card__title">${item.Title}</h2>
-                        <p class="card__text">${item.Description}</p>
-                        <p class="card__date"> Дата релиза: ${item.releaseDate}</p>
+                        <h2 class="card__title">${Title}</h2>
+                        <p class="card__text">${Description}</p>
+                        <p class="card__date">Жанр: ${Genre}</p>
+                        <p class="card__date"> Дата релиза: ${formDate}</p>
                         <div class="card__footer">
-                            <span class="card__rating"> Рейтинг: ${item.rating}</span>
-                            <span class="badge badge--yes">В наличии</span>
+                            <span class="card__rating"> Рейтинг: ${rating}</span>
+                            <span class="${inDevelopment ? 'badge--yes' : 'badge--no'}">
+                            ${inDevelopment ? 'Продолжается' : 'Вышло полностью'}
+                            </span>
                         </div>
                     </div>
                 </article>
@@ -50,6 +64,5 @@ async function  loadAnime() {
     statusEl.classList.add('status--error')
 }
 }
-
 
 loadAnime()
