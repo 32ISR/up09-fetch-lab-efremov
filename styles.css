@@ -76,6 +76,10 @@ body {
     font-weight: 700;
 }
 
+.card__date {
+    font-weight: 600;
+}
+
 .badge {
     font-size: 12px;
     padding: 4px 10px;
@@ -84,8 +88,10 @@ body {
 .badge--yes {
     background: #dcfce7;
     color: #166534;
+    border-radius: 5px;
 }
 .badge--no {
     background: #fee2e2;
     color: #991b1b;
+    border-radius: 5px;
 }
